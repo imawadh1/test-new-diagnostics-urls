@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap Coverage Gap Report — cadabamsdiagnostics.com</title>
+<style>
+  :root{
+    --paper:#F6F8FB;
+    --card:#FFFFFF;
+    --ink:#0E1F38;
+    --muted:#5E6E85;
+    --rule:#DBE3ED;
+    --accent:#1D5FD0;
+    --accent-soft:#EAF1FD;
+    --amber:#9A5B14;
+    --amber-soft:#FBF0E0;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:24px}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px 96px}
+
+  /* ---- hero ---- */
+  .hero{padding:72px 0 40px; border-bottom:1px solid var(--rule)}
+  .hero__kicker{
+    font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 28px;
+  }
+  .hero__kicker b{color:var(--ink); font-weight:600}
+  .loc{font-family:var(--mono); display:flex; align-items:baseline; flex-wrap:wrap; gap:2px}
+  .loc__tag{font-size:clamp(20px,4vw,34px); color:#A9B6C7; font-weight:400}
+  .loc__num{
+    font-family:var(--sans); font-size:clamp(64px,15vw,148px); font-weight:800;
+    letter-spacing:-.05em; line-height:.9; color:var(--ink); padding:0 6px;
+  }
+  .hero__sub{max-width:60ch; margin:26px 0 0; font-size:17px; color:var(--muted)}
+  .hero__sub b{color:var(--ink); font-weight:600}
+  .hero__meta{
+    margin-top:26px; display:flex; gap:26px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+  .hero__meta span b{color:var(--ink); font-weight:600}
+
+  /* ---- toolbar ---- */
+  .tools{
+    position:sticky; top:0; z-index:20; background:rgba(246,248,251,.93);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--rule);
+    padding:12px 0; margin-bottom:8px;
+  }
+  .tools__in{max-width:1080px; margin:0 auto; padding:0 24px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .search{
+    flex:1; min-width:220px; font-family:var(--mono); font-size:13px;
+    padding:9px 12px; border:1px solid var(--rule); border-radius:6px;
+    background:var(--card); color:var(--ink);
+  }
+  .search:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+  .btn{
+    font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer;
+    padding:9px 14px; border-radius:6px; border:1px solid var(--accent);
+    background:var(--accent); color:#fff; transition:background .15s, color .15s;
+  }
+  .btn:hover{background:#164BA6}
+  .btn--ghost{background:transparent; color:var(--accent); border-color:var(--rule)}
+  .btn--ghost:hover{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+  .btn:focus-visible, .url__copy:focus-visible, .nav__item:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .hits{font-family:var(--mono); font-size:12px; color:var(--muted); white-space:nowrap}
+
+  /* ---- nav ---- */
+  .nav{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1px;
+       background:var(--rule); border:1px solid var(--rule); border-radius:8px; overflow:hidden; margin:32px 0 56px}
+  .nav__item{display:flex; align-items:center; gap:10px; padding:13px 14px; background:var(--card);
+             text-decoration:none; color:var(--ink); transition:background .15s}
+  .nav__item:hover{background:var(--accent-soft)}
+  .nav__n{font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .nav__label{flex:1; font-size:13.5px; font-weight:500}
+  .nav__count{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--accent)}
+
+  h2.h{font-size:13px; font-family:var(--mono); letter-spacing:.14em; text-transform:uppercase;
+       color:var(--muted); font-weight:500; margin:0 0 18px; padding-bottom:10px; border-bottom:1px solid var(--rule)}
+
+  /* ---- summary table ---- */
+  table{width:100%; border-collapse:collapse; background:var(--card);
+        border:1px solid var(--rule); border-radius:8px; overflow:hidden; margin-bottom:56px}
+  th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+     color:var(--muted); font-weight:500; text-align:left; padding:11px 14px; border-bottom:1px solid var(--rule)}
+  td{padding:11px 14px; border-bottom:1px solid var(--rule); font-size:14px}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#FBFCFE}
+  .t-n{font-family:var(--mono); font-size:12px; color:var(--muted); width:44px}
+  .t-num{font-family:var(--mono); font-weight:600; text-align:right; width:60px}
+  .t-link{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent}
+  .t-link:hover{color:var(--accent); border-bottom-color:var(--accent)}
+  tfoot td{font-weight:700; background:#F2F6FC; border-top:1px solid var(--rule)}
+
+  .flag{font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:20px;
+        background:#EEF1F6; color:var(--muted); white-space:nowrap}
+  .flag--high{background:var(--accent-soft); color:var(--accent)}
+  .flag--remove{background:var(--amber-soft); color:var(--amber)}
+  .flag--low{background:#EEF1F6; color:var(--muted)}
+
+  /* ---- sections ---- */
+  .sec{margin-bottom:64px; scroll-margin-top:80px}
+  .sec__eyebrow{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+  .sec__n{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.1em}
+  .sec__title{font-size:26px; font-weight:700; letter-spacing:-.02em; margin:0 0 10px}
+  .sec__note{max-width:74ch; color:var(--muted); margin:0 0 18px; font-size:14.5px}
+  .sec__bar{display:flex; align-items:center; justify-content:space-between; gap:12px;
+            padding-bottom:10px; border-bottom:1px solid var(--rule); flex-wrap:wrap}
+  .sec__count{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .sec__count b{color:var(--ink)}
+
+  .urls{list-style:none; margin:0; padding:0; background:var(--card);
+        border:1px solid var(--rule); border-top:none; border-radius:0 0 8px 8px}
+  .url{display:flex; align-items:center; gap:12px; padding:7px 14px; border-bottom:1px solid #EDF1F6}
+  .url:last-child{border-bottom:none}
+  .url:hover{background:#FBFCFE}
+  .url__n{font-family:var(--mono); font-size:11px; color:#9AA8BA; min-width:20px}
+  .url__a{flex:1; font-family:var(--mono); font-size:12.5px; color:var(--muted);
+          text-decoration:none; word-break:break-all; line-height:1.5}
+  .url__a b{color:var(--accent); font-weight:500}
+  .url__a:hover b{text-decoration:underline}
+  .url__copy{font-family:var(--mono); font-size:11px; cursor:pointer; opacity:0;
+             padding:3px 8px; border:1px solid var(--rule); border-radius:4px;
+             background:var(--card); color:var(--muted); transition:opacity .15s}
+  .url:hover .url__copy, .url__copy:focus{opacity:1}
+  .url__copy.done{color:var(--accent); border-color:var(--accent)}
+  .url.hide{display:none}
+  .sec.hide{display:none}
+
+  /* ---- observations ---- */
+  .obs{padding:20px 0; border-bottom:1px solid var(--rule)}
+  .obs:last-of-type{border-bottom:none}
+  .obs__h{font-size:16px; font-weight:650; margin:0 0 6px}
+  .obs__t{margin:0; color:var(--muted); max-width:80ch; font-size:14.5px}
+
+  .steps{list-style:none; margin:0; padding:0; counter-reset:s}
+  .steps li{display:flex; gap:14px; padding:11px 0; border-bottom:1px solid var(--rule); font-size:14.5px}
+  .steps li:last-child{border-bottom:none}
+  .step__n{font-family:var(--mono); font-size:12px; color:var(--accent); padding-top:2px}
+
+  .foot{margin-top:56px; padding-top:20px; border-top:1px solid var(--rule);
+        font-family:var(--mono); font-size:11.5px; color:var(--muted); display:flex;
+        justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px);
+         background:var(--ink); color:#fff; font-family:var(--mono); font-size:12.5px;
+         padding:10px 16px; border-radius:6px; opacity:0; pointer-events:none;
+         transition:opacity .2s, transform .2s; z-index:50}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:620px){
+    .hero{padding:48px 0 32px}
+    .url__copy{opacity:1}
+    .nav{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  @media print{
+    .tools,.url__copy,.btn,.toast{display:none !important}
+    body{background:#fff}
+    .sec{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <div class="tools__in">
+    <input class="search" id="q" type="search" placeholder="Filter URLs — try 'blogs', 'jayanagar', 'mri'" aria-label="Filter URLs">
+    <span class="hits" id="hits">109 of 109</span>
+    <button class="btn" id="copyAll" type="button">Copy all 109</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="hero__kicker">Sitemap coverage gap &nbsp;/&nbsp; <b>cadabamsdiagnostics.com</b></p>
+    <div class="loc">
+      <span class="loc__tag">&lt;loc&gt;</span><span class="loc__num">109</span><span class="loc__tag">&lt;/loc&gt;</span>
+    </div>
+    <p class="hero__sub">
+      <b>109 URLs are live on the site but missing from sitemap.xml.</b>
+      Search engines are not being told these pages exist. The gap spans eight categories,
+      including one entire route pattern that appears nowhere in the sitemap.
+    </p>
+    <p class="hero__meta">
+      <span>Compared &nbsp;<b>sitemap.xml</b>&nbsp; against crawled URL list</span>
+      <span>Prepared &nbsp;<b>27 Jul 2026</b></span>
+    </p>
+  </header>
+
+  <nav class="nav"><a class="nav__item" href="#sec-1"><span class="nav__n">01</span><span class="nav__label">Location + Service Pages</span><span class="nav__count">35</span></a><a class="nav__item" href="#sec-2"><span class="nav__n">02</span><span class="nav__label">Centre Pages</span><span class="nav__count">3</span></a><a class="nav__item" href="#sec-3"><span class="nav__n">03</span><span class="nav__label">Top-Level Service Pages (no city prefix)</span><span class="nav__count">7</span></a><a class="nav__item" href="#sec-4"><span class="nav__n">04</span><span class="nav__label">Preventive Health Pages</span><span class="nav__count">2</span></a><a class="nav__item" href="#sec-5"><span class="nav__n">05</span><span class="nav__label">Scan Pages</span><span class="nav__count">2</span></a><a class="nav__item" href="#sec-6"><span class="nav__n">06</span><span class="nav__label">Utility Pages</span><span class="nav__count">2</span></a><a class="nav__item" href="#sec-7"><span class="nav__n">07</span><span class="nav__label">Test and Placeholder Pages</span><span class="nav__count">6</span></a><a class="nav__item" href="#sec-8"><span class="nav__n">08</span><span class="nav__label">Blog Posts</span><span class="nav__count">52</span></a></nav>
+
+  <h2 class="h">Summary by category</h2>
+  <table>
+    <thead><tr><th>#</th><th>Category</th><th style="text-align:right">URLs</th><th>Action</th></tr></thead>
+    <tbody><tr>
+      <td class="t-n">01</td>
+      <td><a class="t-link" href="#sec-1">Location + Service Pages</a></td>
+      <td class="t-num">35</td>
+      <td><span class="flag flag--high">High</span></td>
+    </tr><tr>
+      <td class="t-n">02</td>
+      <td><a class="t-link" href="#sec-2">Centre Pages</a></td>
+      <td class="t-num">3</td>
+      <td><span class="flag flag--high">High</span></td>
+    </tr><tr>
+      <td class="t-n">03</td>
+      <td><a class="t-link" href="#sec-3">Top-Level Service Pages (no city prefix)</a></td>
+      <td class="t-num">7</td>
+      <td><span class="flag">Medium</span></td>
+    </tr><tr>
+      <td class="t-n">04</td>
+      <td><a class="t-link" href="#sec-4">Preventive Health Pages</a></td>
+      <td class="t-num">2</td>
+      <td><span class="flag">Medium</span></td>
+    </tr><tr>
+      <td class="t-n">05</td>
+      <td><a class="t-link" href="#sec-5">Scan Pages</a></td>
+      <td class="t-num">2</td>
+      <td><span class="flag">Medium</span></td>
+    </tr><tr>
+      <td class="t-n">06</td>
+      <td><a class="t-link" href="#sec-6">Utility Pages</a></td>
+      <td class="t-num">2</td>
+      <td><span class="flag flag--low">Low / no action</span></td>
+    </tr><tr>
+      <td class="t-n">07</td>
+      <td><a class="t-link" href="#sec-7">Test and Placeholder Pages</a></td>
+      <td class="t-num">6</td>
+      <td><span class="flag flag--remove">Remove / noindex</span></td>
+    </tr><tr>
+      <td class="t-n">08</td>
+      <td><a class="t-link" href="#sec-8">Blog Posts</a></td>
+      <td class="t-num">52</td>
+      <td><span class="flag flag--high">High</span></td>
+    </tr></tbody>
+    <tfoot><tr><td></td><td>Total</td><td class="t-num">109</td><td></td></tr></tfoot>
+  </table>
+
+  <h2 class="h">The gap, in detail</h2>
+  <section class="sec" id="sec-1">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">01</span><span class="flag flag--high">High</span></div>
+        <h2 class="sec__title">Location + Service Pages</h2>
+        <p class="sec__note">These use the /bangalore/{locality}/{service} pattern. This entire URL pattern is absent from the sitemap — the sitemap only contains /bangalore/center/{locality}. This is the single largest structural gap.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>35</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="0">Copy all 35</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/lab-test">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/mri-scan">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/ct-scan">
+        <span class="url__n">03</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/xray-scan">
+        <span class="url__n">04</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/ultrasound-scan">
+        <span class="url__n">05</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/pregnancy-scan">
+        <span class="url__n">06</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/banashankari/msk-scan">
+        <span class="url__n">07</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/banashankari/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/banashankari/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/banashankari/msk-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/lab-test">
+        <span class="url__n">08</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/mri-scan">
+        <span class="url__n">09</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/ct-scan">
+        <span class="url__n">10</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/xray-scan">
+        <span class="url__n">11</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/ultrasound-scan">
+        <span class="url__n">12</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/pregnancy-scan">
+        <span class="url__n">13</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/indiranagar/msk-scan">
+        <span class="url__n">14</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/indiranagar/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/indiranagar/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/indiranagar/msk-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/lab-test">
+        <span class="url__n">15</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/mri-scan">
+        <span class="url__n">16</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/ct-scan">
+        <span class="url__n">17</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/xray-scan">
+        <span class="url__n">18</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/ultrasound-scan">
+        <span class="url__n">19</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/pregnancy-scan">
+        <span class="url__n">20</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/jayanagar/msk-scan">
+        <span class="url__n">21</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/jayanagar/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/jayanagar/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/jayanagar/msk-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/lab-test">
+        <span class="url__n">22</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/mri-scan">
+        <span class="url__n">23</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/ct-scan">
+        <span class="url__n">24</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/xray-scan">
+        <span class="url__n">25</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/ultrasound-scan">
+        <span class="url__n">26</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/pregnancy-scan">
+        <span class="url__n">27</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kalyannagar/msk-scan">
+        <span class="url__n">28</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kalyannagar/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kalyannagar/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kalyannagar/msk-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/lab-test">
+        <span class="url__n">29</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/mri-scan">
+        <span class="url__n">30</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/ct-scan">
+        <span class="url__n">31</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/xray-scan">
+        <span class="url__n">32</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/ultrasound-scan">
+        <span class="url__n">33</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/pregnancy-scan">
+        <span class="url__n">34</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/kanakapura/msk-scan">
+        <span class="url__n">35</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/kanakapura/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/kanakapura/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/kanakapura/msk-scan">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-2">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">02</span><span class="flag flag--high">High</span></div>
+        <h2 class="sec__title">Centre Pages</h2>
+        <p class="sec__note">Slug mismatch and missing team sub-pages. The sitemap lists /bangalore/center/kalyan-nagar (hyphenated) while the live URL is /bangalore/center/kalyannagar. Only one of the two can be correct — resolve before adding.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>3</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="1">Copy all 3</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/center/kalyannagar">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/center/kalyannagar" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/center/kalyannagar</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/center/kalyannagar">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/center/indiranagar/team">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/center/indiranagar/team" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/center/indiranagar/team</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/center/indiranagar/team">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/center/banashankari/team">
+        <span class="url__n">03</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/center/banashankari/team" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/center/banashankari/team</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/center/banashankari/team">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-3">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">03</span><span class="flag">Medium</span></div>
+        <h2 class="sec__title">Top-Level Service Pages (no city prefix)</h2>
+        <p class="sec__note">Service hubs without the /bangalore prefix. Confirm whether these are canonical pages or should redirect to their /bangalore counterparts before adding them to the sitemap.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>7</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="2">Copy all 7</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/lab-test">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/lab-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/lab-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /lab-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/mri-scan">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/mri-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/mri-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /mri-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/ct-scan">
+        <span class="url__n">03</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/ct-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/ct-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /ct-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/xray-scan">
+        <span class="url__n">04</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/xray-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/xray-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /xray-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/ultrasound-scan">
+        <span class="url__n">05</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/ultrasound-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/ultrasound-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /ultrasound-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/pregnancy-scan">
+        <span class="url__n">06</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/pregnancy-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/pregnancy-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /pregnancy-scan">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/msk-scan">
+        <span class="url__n">07</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /msk-scan">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-4">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">04</span><span class="flag">Medium</span></div>
+        <h2 class="sec__title">Preventive Health Pages</h2>
+        <p class="sec__note">Path mismatch. The sitemap uses /preventive-health-checks; these live URLs use /preventive-health. Standardise on one path.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>2</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="3">Copy all 2</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/preventive-health/x-rays">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/preventive-health/x-rays" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/preventive-health/x-rays</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/preventive-health/x-rays">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/preventive-health/msk-scan">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/preventive-health/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/preventive-health/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/preventive-health/msk-scan">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-5">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">05</span><span class="flag">Medium</span></div>
+        <h2 class="sec__title">Scan Pages</h2>
+        <p class="sec__note">Individual scan pages missing from the sitemap, including one slug variant.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>2</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="4">Copy all 2</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/mri-scan/lumbar-lumbosacral-spine-without-contrast-mri">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/mri-scan/lumbar-lumbosacral-spine-without-contrast-mri" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/mri-scan/lumbar-lumbosacral-spine-without-contrast-mri</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/mri-scan/lumbar-lumbosacral-spine-without-contrast-mri">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/ultrasound-scan/msk-scan">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/ultrasound-scan/msk-scan" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/ultrasound-scan/msk-scan</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/ultrasound-scan/msk-scan">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-6">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">06</span><span class="flag flag--low">Low / no action</span></div>
+        <h2 class="sec__title">Utility Pages</h2>
+        <p class="sec__note">Transactional / utility pages. These are normally excluded from sitemaps by design — no action needed unless they are intended to be indexed.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>2</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="5">Copy all 2</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/cart">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/cart" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/cart</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /cart">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/thank-you">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/thank-you" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/thank-you</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /thank-you">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-7">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">07</span><span class="flag flag--remove">Remove / noindex</span></div>
+        <h2 class="sec__title">Test and Placeholder Pages</h2>
+        <p class="sec__note">These appear to be leftover test or dummy pages. Recommendation: delete or noindex these rather than adding them to the sitemap.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>6</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="6">Copy all 6</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/lab-test/test2">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/lab-test/test2" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/lab-test/test2</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/lab-test/test2">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/lab-test/dsdsds">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/lab-test/dsdsds" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/lab-test/dsdsds</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/lab-test/dsdsds">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/lab-test/dummy">
+        <span class="url__n">03</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/lab-test/dummy" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/lab-test/dummy</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/lab-test/dummy">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/bangalore/lab-test/bnt">
+        <span class="url__n">04</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/bangalore/lab-test/bnt" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/bangalore/lab-test/bnt</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /bangalore/lab-test/bnt">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/test">
+        <span class="url__n">05</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/test-route-1">
+        <span class="url__n">06</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/test-route-1" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/test-route-1</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/test-route-1">copy</button>
+      </li></ol>
+    </section><section class="sec" id="sec-8">
+      <header class="sec__head">
+        <div class="sec__eyebrow"><span class="sec__n">08</span><span class="flag flag--high">High</span></div>
+        <h2 class="sec__title">Blog Posts</h2>
+        <p class="sec__note">The largest content gap. 52 published blog posts are not referenced in the sitemap. Several near-duplicate slugs are flagged in the Observations section.</p>
+        <div class="sec__bar">
+          <span class="sec__count"><b>52</b> URLs</span>
+          <button class="btn btn--ghost js-copy-group" type="button" data-group="7">Copy all 52</button>
+        </div>
+      </header>
+      <ol class="urls"><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-is-the-thyroid-normal-range">
+        <span class="url__n">01</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-is-the-thyroid-normal-range" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-is-the-thyroid-normal-range</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-is-the-thyroid-normal-range">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/is-jaundice-contagious-check-the-facts">
+        <span class="url__n">02</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/is-jaundice-contagious-check-the-facts" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/is-jaundice-contagious-check-the-facts</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/is-jaundice-contagious-check-the-facts">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-are-normal-beta-hcg-levels-in-pregnancy">
+        <span class="url__n">03</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-are-normal-beta-hcg-levels-in-pregnancy" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-are-normal-beta-hcg-levels-in-pregnancy</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-are-normal-beta-hcg-levels-in-pregnancy">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/natural-ways-to-purify-your-blood-tips-for-healthier-cleaner-system">
+        <span class="url__n">04</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/natural-ways-to-purify-your-blood-tips-for-healthier-cleaner-system" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/natural-ways-to-purify-your-blood-tips-for-healthier-cleaner-system</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/natural-ways-to-purify-your-blood-tips-for-healthier-cleaner-system">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/yes-you-can-eat-potatoes-rice-without-spiking-your-blood-sugar-levels">
+        <span class="url__n">05</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/yes-you-can-eat-potatoes-rice-without-spiking-your-blood-sugar-levels" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/yes-you-can-eat-potatoes-rice-without-spiking-your-blood-sugar-levels</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/yes-you-can-eat-potatoes-rice-without-spiking-your-blood-sugar-levels">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/symptoms-of-electrolyte-imbalance">
+        <span class="url__n">06</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/symptoms-of-electrolyte-imbalance" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/symptoms-of-electrolyte-imbalance</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/symptoms-of-electrolyte-imbalance">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/electrolyte-imbalance-recognizing-symptoms-causes-solutions">
+        <span class="url__n">07</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/electrolyte-imbalance-recognizing-symptoms-causes-solutions" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/electrolyte-imbalance-recognizing-symptoms-causes-solutions</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/electrolyte-imbalance-recognizing-symptoms-causes-solutions">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/h3n2-symptoms-diagnosis-treatment-and-prevention-tips">
+        <span class="url__n">08</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/h3n2-symptoms-diagnosis-treatment-and-prevention-tips" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/h3n2-symptoms-diagnosis-treatment-and-prevention-tips</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/h3n2-symptoms-diagnosis-treatment-and-prevention-tips">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/how-to-reduce-sgpt-level-quickly">
+        <span class="url__n">09</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/how-to-reduce-sgpt-level-quickly" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/how-to-reduce-sgpt-level-quickly</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/how-to-reduce-sgpt-level-quickly">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/warning-signs-of-high-sgpt-symptoms-you-shouldot-ignore">
+        <span class="url__n">10</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/warning-signs-of-high-sgpt-symptoms-you-shouldot-ignore" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/warning-signs-of-high-sgpt-symptoms-you-shouldot-ignore</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/warning-signs-of-high-sgpt-symptoms-you-shouldot-ignore">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/jaundice-types-symptoms-causes-and-treatment">
+        <span class="url__n">11</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/jaundice-types-symptoms-causes-and-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/jaundice-types-symptoms-causes-and-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/jaundice-types-symptoms-causes-and-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/jaundice-diet-chart-what-should-you-add-or-remove">
+        <span class="url__n">12</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/jaundice-diet-chart-what-should-you-add-or-remove" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/jaundice-diet-chart-what-should-you-add-or-remove</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/jaundice-diet-chart-what-should-you-add-or-remove">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnancy-mean">
+        <span class="url__n">13</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnancy-mean" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-exactly-does-bpd-in-pregnancy-mean</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-exactly-does-bpd-in-pregnancy-mean">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnanacy-mean">
+        <span class="url__n">14</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnanacy-mean" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-exactly-does-bpd-in-pregnanacy-mean</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-exactly-does-bpd-in-pregnanacy-mean">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/grade-1-fatty-liver-disease-causes-symptoms-and-treatment">
+        <span class="url__n">15</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/grade-1-fatty-liver-disease-causes-symptoms-and-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/grade-1-fatty-liver-disease-causes-symptoms-and-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/grade-1-fatty-liver-disease-causes-symptoms-and-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/10-signs-of-an-unhealthy-gut">
+        <span class="url__n">16</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/10-signs-of-an-unhealthy-gut" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/10-signs-of-an-unhealthy-gut</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/10-signs-of-an-unhealthy-gut">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/health-signs-of-an-unhealthy-gut-and-what-you-can-do">
+        <span class="url__n">17</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/health-signs-of-an-unhealthy-gut-and-what-you-can-do" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/health-signs-of-an-unhealthy-gut-and-what-you-can-do</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/health-signs-of-an-unhealthy-gut-and-what-you-can-do">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/7-signs-your-liver-is-dying-dont-miss-these-alarming-symptoms">
+        <span class="url__n">18</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/7-signs-your-liver-is-dying-dont-miss-these-alarming-symptoms" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/7-signs-your-liver-is-dying-dont-miss-these-alarming-symptoms</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/7-signs-your-liver-is-dying-dont-miss-these-alarming-symptoms">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/liver-parenchymal-disease-causes-symptoms-and-treatment">
+        <span class="url__n">19</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/liver-parenchymal-disease-causes-symptoms-and-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/liver-parenchymal-disease-causes-symptoms-and-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/liver-parenchymal-disease-causes-symptoms-and-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/liver-cancer-causes-symptoms-and-treatment">
+        <span class="url__n">20</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/liver-cancer-causes-symptoms-and-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/liver-cancer-causes-symptoms-and-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/liver-cancer-causes-symptoms-and-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/best-treatment-for-liver-keep-your-liver-healthy-the-natural-way">
+        <span class="url__n">21</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/best-treatment-for-liver-keep-your-liver-healthy-the-natural-way" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/best-treatment-for-liver-keep-your-liver-healthy-the-natural-way</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/best-treatment-for-liver-keep-your-liver-healthy-the-natural-way">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/silent-signs-of-liver-diseases-everyone-must-be-aware-of">
+        <span class="url__n">22</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/silent-signs-of-liver-diseases-everyone-must-be-aware-of" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/silent-signs-of-liver-diseases-everyone-must-be-aware-of</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/silent-signs-of-liver-diseases-everyone-must-be-aware-of">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/10-surprising-functions-of-the-liver-you-probabaly-dint-know">
+        <span class="url__n">23</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/10-surprising-functions-of-the-liver-you-probabaly-dint-know" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/10-surprising-functions-of-the-liver-you-probabaly-dint-know</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/10-surprising-functions-of-the-liver-you-probabaly-dint-know">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/blood-tests-liver-function-know-the-comprehensive-list">
+        <span class="url__n">24</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/blood-tests-liver-function-know-the-comprehensive-list" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/blood-tests-liver-function-know-the-comprehensive-list</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/blood-tests-liver-function-know-the-comprehensive-list">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/when-to-worry-about-creatinine-levels-a-detailed-guide">
+        <span class="url__n">25</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/when-to-worry-about-creatinine-levels-a-detailed-guide" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/when-to-worry-about-creatinine-levels-a-detailed-guide</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/when-to-worry-about-creatinine-levels-a-detailed-guide">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-happens-if-uric-acid-is-high">
+        <span class="url__n">26</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-happens-if-uric-acid-is-high" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-happens-if-uric-acid-is-high</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-happens-if-uric-acid-is-high">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-is-the-esr-level-in-cancer-patients">
+        <span class="url__n">27</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-is-the-esr-level-in-cancer-patients" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-is-the-esr-level-in-cancer-patients</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-is-the-esr-level-in-cancer-patients">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/a-comprehensive-guide-to-what-level-of-alp-is-dangerous">
+        <span class="url__n">28</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/a-comprehensive-guide-to-what-level-of-alp-is-dangerous" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/a-comprehensive-guide-to-what-level-of-alp-is-dangerous</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/a-comprehensive-guide-to-what-level-of-alp-is-dangerous">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/total-blood-in-the-human-body-everything-you-should-know">
+        <span class="url__n">29</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/total-blood-in-the-human-body-everything-you-should-know" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/total-blood-in-the-human-body-everything-you-should-know</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/total-blood-in-the-human-body-everything-you-should-know">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/fetal-weight-chart-in-grams-everything-you-need-to-know">
+        <span class="url__n">30</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/fetal-weight-chart-in-grams-everything-you-need-to-know" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/fetal-weight-chart-in-grams-everything-you-need-to-know</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/fetal-weight-chart-in-grams-everything-you-need-to-know">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/maternity-obesity-an-obestetric-risk">
+        <span class="url__n">31</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/maternity-obesity-an-obestetric-risk" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/maternity-obesity-an-obestetric-risk</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/maternity-obesity-an-obestetric-risk">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/2-month-pregnancy-symptoms-what-to-expect">
+        <span class="url__n">32</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/2-month-pregnancy-symptoms-what-to-expect" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/2-month-pregnancy-symptoms-what-to-expect</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/2-month-pregnancy-symptoms-what-to-expect">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/pineapple-in-pregnancy-benefits-risks-and-safe-consumption">
+        <span class="url__n">33</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/pineapple-in-pregnancy-benefits-risks-and-safe-consumption" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/pineapple-in-pregnancy-benefits-risks-and-safe-consumption</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/pineapple-in-pregnancy-benefits-risks-and-safe-consumption">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/pregnancy-scan-list-important-scans-during-each-trimester">
+        <span class="url__n">34</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/pregnancy-scan-list-important-scans-during-each-trimester" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/pregnancy-scan-list-important-scans-during-each-trimester</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/pregnancy-scan-list-important-scans-during-each-trimester">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/pregnancy-profile-test-list-check-which-tests-are-important">
+        <span class="url__n">35</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/pregnancy-profile-test-list-check-which-tests-are-important" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/pregnancy-profile-test-list-check-which-tests-are-important</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/pregnancy-profile-test-list-check-which-tests-are-important">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/blood-tests-for-pregnancy-understanding-key-markers">
+        <span class="url__n">36</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/blood-tests-for-pregnancy-understanding-key-markers" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/blood-tests-for-pregnancy-understanding-key-markers</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/blood-tests-for-pregnancy-understanding-key-markers">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-is-a-good-amh-level-for-achieving-pregnancy">
+        <span class="url__n">37</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-is-a-good-amh-level-for-achieving-pregnancy" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-is-a-good-amh-level-for-achieving-pregnancy</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-is-a-good-amh-level-for-achieving-pregnancy">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/amh-test-full-form-cost-and-more">
+        <span class="url__n">38</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/amh-test-full-form-cost-and-more" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/amh-test-full-form-cost-and-more</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/amh-test-full-form-cost-and-more">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/amh-test-what-is-it-what-is-the-amh-tests-normal-range">
+        <span class="url__n">39</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/amh-test-what-is-it-what-is-the-amh-tests-normal-range" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/amh-test-what-is-it-what-is-the-amh-tests-normal-range</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/amh-test-what-is-it-what-is-the-amh-tests-normal-range">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/polycystic-ovarian-syndrome-its-symptoms-types-causes-treatments-and-home-remedies">
+        <span class="url__n">40</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/polycystic-ovarian-syndrome-its-symptoms-types-causes-treatments-and-home-remedies" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/polycystic-ovarian-syndrome-its-symptoms-types-causes-treatments-and-home-remedies</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/polycystic-ovarian-syndrome-its-symptoms-types-causes-treatments-and-home-remedies">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/why-does-thyroid-occur-more-in-females">
+        <span class="url__n">41</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/why-does-thyroid-occur-more-in-females" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/why-does-thyroid-occur-more-in-females</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/why-does-thyroid-occur-more-in-females">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/manage-hyper-thyroid-tips-and-treatment">
+        <span class="url__n">42</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/manage-hyper-thyroid-tips-and-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/manage-hyper-thyroid-tips-and-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/manage-hyper-thyroid-tips-and-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/how-to-control-thyroid-during-pregnanacy-naturally-and-safely">
+        <span class="url__n">43</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/how-to-control-thyroid-during-pregnanacy-naturally-and-safely" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/how-to-control-thyroid-during-pregnanacy-naturally-and-safely</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/how-to-control-thyroid-during-pregnanacy-naturally-and-safely">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/how-to-increase-testostrone-hormone-know-effective-methods">
+        <span class="url__n">44</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/how-to-increase-testostrone-hormone-know-effective-methods" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/how-to-increase-testostrone-hormone-know-effective-methods</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/how-to-increase-testostrone-hormone-know-effective-methods">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/brain-tumour-causes-symptoms-treatment">
+        <span class="url__n">45</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/brain-tumour-causes-symptoms-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/brain-tumour-causes-symptoms-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/brain-tumour-causes-symptoms-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/causes-of-brain-tumors-risk-symptoms-diagnosis">
+        <span class="url__n">46</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/causes-of-brain-tumors-risk-symptoms-diagnosis" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/causes-of-brain-tumors-risk-symptoms-diagnosis</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/causes-of-brain-tumors-risk-symptoms-diagnosis">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/asthma-types-causes-symptoms-treatment">
+        <span class="url__n">47</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/asthma-types-causes-symptoms-treatment" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/asthma-types-causes-symptoms-treatment</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/asthma-types-causes-symptoms-treatment">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/chronic-kidney-disease-symptoms-causes-treatment-prevention">
+        <span class="url__n">48</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/chronic-kidney-disease-symptoms-causes-treatment-prevention" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/chronic-kidney-disease-symptoms-causes-treatment-prevention</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/chronic-kidney-disease-symptoms-causes-treatment-prevention">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/common-health-issues-men-should-be-aware-of">
+        <span class="url__n">49</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/common-health-issues-men-should-be-aware-of" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/common-health-issues-men-should-be-aware-of</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/common-health-issues-men-should-be-aware-of">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/guarding-your-health-exploring-need-for-immunity-test">
+        <span class="url__n">50</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/guarding-your-health-exploring-need-for-immunity-test" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/guarding-your-health-exploring-need-for-immunity-test</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/guarding-your-health-exploring-need-for-immunity-test">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/what-are-the-benefits-of-an-annual-health-check">
+        <span class="url__n">51</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/what-are-the-benefits-of-an-annual-health-check" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/what-are-the-benefits-of-an-annual-health-check</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/what-are-the-benefits-of-an-annual-health-check">copy</button>
+      </li><li class="url" data-url="https://cadabamsdiagnostics.com/blogs/diet-rich-omega-3s-may-lower-breast-cancer-risk-in-women">
+        <span class="url__n">52</span>
+        <a class="url__a" href="https://cadabamsdiagnostics.com/blogs/diet-rich-omega-3s-may-lower-breast-cancer-risk-in-women" target="_blank" rel="noopener">https://cadabamsdiagnostics.com<b>/blogs/diet-rich-omega-3s-may-lower-breast-cancer-risk-in-women</b></a>
+        <button class="url__copy" type="button" title="Copy this URL" aria-label="Copy /blogs/diet-rich-omega-3s-may-lower-breast-cancer-risk-in-women">copy</button>
+      </li></ol>
+    </section>
+
+  <h2 class="h">Observations</h2>
+  <div class="obs"><h3 class="obs__h">Duplicate / near-duplicate slugs</h3><p class="obs__t">Several pairs cover the same topic under different slugs, which splits ranking signals. Pick one canonical URL per pair and 301 the other: 'what-exactly-does-bpd-in-pregnancy-mean' vs 'what-exactly-does-bpd-in-pregnanacy-mean' (the second is a typo); 'amh-test-full-form-cost-and-more' vs 'amh-test-what-is-it-what-is-the-amh-tests-normal-range'; 'symptoms-of-electrolyte-imbalance' vs 'electrolyte-imbalance-recognizing-symptoms-causes-solutions'; '10-signs-of-an-unhealthy-gut' vs 'health-signs-of-an-unhealthy-gut-and-what-you-can-do'; 'brain-tumour-causes-symptoms-treatment' vs 'causes-of-brain-tumors-risk-symptoms-diagnosis'.</p></div><div class="obs"><h3 class="obs__h">Typos in live slugs</h3><p class="obs__t">Some published URLs contain spelling errors: 'shouldot' (should not), 'pregnanacy' (pregnancy), 'probabaly' (probably), 'testostrone' (testosterone), 'obestetric' (obstetric). Changing these requires 301 redirects — weigh the SEO cost against the cosmetic benefit.</p></div><div class="obs"><h3 class="obs__h">Path standardisation</h3><p class="obs__t">Two path conventions are in conflict: preventive-health vs preventive-health-checks, and kalyannagar vs kalyan-nagar. Decide on one form for each, redirect the other, and update the sitemap generator accordingly.</p></div><div class="obs"><h3 class="obs__h">Sitemap generation appears manual or partial</h3><p class="obs__t">The scale of the gap (109 URLs, including an entire route pattern) suggests the sitemap is not being generated from the live route table. Generating it programmatically from the CMS or router would prevent this drift recurring.</p></div><div class="obs"><h3 class="obs__h">Reverse-direction gaps also exist</h3><p class="obs__t">Separately, some URLs appear in the sitemap but not in the crawled URL list — for example /bangalore/center/kanakapura-road, /bangalore/ultrasound-scan/fetal-ultrasound, and /bangalore/preventive-health-checks. These may be dead or unlinked pages and are worth auditing as a follow-up.</p></div>
+
+  <h2 class="h" style="margin-top:56px">Next steps</h2>
+  <ol class="steps"><li><span class="step__n">01</span><span>Decide the canonical form for the two path conflicts (preventive-health vs preventive-health-checks; kalyannagar vs kalyan-nagar) and put 301 redirects in place.</span></li><li><span class="step__n">02</span><span>Delete or noindex the six test and placeholder pages so they stay out of both the sitemap and the index.</span></li><li><span class="step__n">03</span><span>Consolidate the five duplicate slug pairs onto one canonical URL each, with 301s from the retired version.</span></li><li><span class="step__n">04</span><span>Regenerate the sitemap programmatically from the live route table or CMS instead of maintaining it by hand.</span></li><li><span class="step__n">05</span><span>Resubmit the corrected sitemap in Search Console and watch the Coverage report for newly discovered pages.</span></li><li><span class="step__n">06</span><span>Run the reverse audit — URLs in the sitemap but not on the live site — to catch dead or orphaned entries.</span></li></ol>
+
+  <p class="foot">
+    <span>Sitemap Coverage Gap Report — cadabamsdiagnostics.com</span>
+    <span>109 URLs &nbsp;/&nbsp; 8 categories</span>
+  </p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const GROUPS = [["https://cadabamsdiagnostics.com/bangalore/banashankari/lab-test","https://cadabamsdiagnostics.com/bangalore/banashankari/mri-scan","https://cadabamsdiagnostics.com/bangalore/banashankari/ct-scan","https://cadabamsdiagnostics.com/bangalore/banashankari/xray-scan","https://cadabamsdiagnostics.com/bangalore/banashankari/ultrasound-scan","https://cadabamsdiagnostics.com/bangalore/banashankari/pregnancy-scan","https://cadabamsdiagnostics.com/bangalore/banashankari/msk-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/lab-test","https://cadabamsdiagnostics.com/bangalore/indiranagar/mri-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/ct-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/xray-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/ultrasound-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/pregnancy-scan","https://cadabamsdiagnostics.com/bangalore/indiranagar/msk-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/lab-test","https://cadabamsdiagnostics.com/bangalore/jayanagar/mri-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/ct-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/xray-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/ultrasound-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/pregnancy-scan","https://cadabamsdiagnostics.com/bangalore/jayanagar/msk-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/lab-test","https://cadabamsdiagnostics.com/bangalore/kalyannagar/mri-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/ct-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/xray-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/ultrasound-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/pregnancy-scan","https://cadabamsdiagnostics.com/bangalore/kalyannagar/msk-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/lab-test","https://cadabamsdiagnostics.com/bangalore/kanakapura/mri-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/ct-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/xray-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/ultrasound-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/pregnancy-scan","https://cadabamsdiagnostics.com/bangalore/kanakapura/msk-scan"],["https://cadabamsdiagnostics.com/bangalore/center/kalyannagar","https://cadabamsdiagnostics.com/bangalore/center/indiranagar/team","https://cadabamsdiagnostics.com/bangalore/center/banashankari/team"],["https://cadabamsdiagnostics.com/lab-test","https://cadabamsdiagnostics.com/mri-scan","https://cadabamsdiagnostics.com/ct-scan","https://cadabamsdiagnostics.com/xray-scan","https://cadabamsdiagnostics.com/ultrasound-scan","https://cadabamsdiagnostics.com/pregnancy-scan","https://cadabamsdiagnostics.com/msk-scan"],["https://cadabamsdiagnostics.com/bangalore/preventive-health/x-rays","https://cadabamsdiagnostics.com/bangalore/preventive-health/msk-scan"],["https://cadabamsdiagnostics.com/bangalore/mri-scan/lumbar-lumbosacral-spine-without-contrast-mri","https://cadabamsdiagnostics.com/bangalore/ultrasound-scan/msk-scan"],["https://cadabamsdiagnostics.com/cart","https://cadabamsdiagnostics.com/thank-you"],["https://cadabamsdiagnostics.com/bangalore/lab-test/test2","https://cadabamsdiagnostics.com/bangalore/lab-test/dsdsds","https://cadabamsdiagnostics.com/bangalore/lab-test/dummy","https://cadabamsdiagnostics.com/bangalore/lab-test/bnt","https://cadabamsdiagnostics.com/blogs/test","https://cadabamsdiagnostics.com/blogs/test-route-1"],["https://cadabamsdiagnostics.com/blogs/what-is-the-thyroid-normal-range","https://cadabamsdiagnostics.com/blogs/is-jaundice-contagious-check-the-facts","https://cadabamsdiagnostics.com/blogs/what-are-normal-beta-hcg-levels-in-pregnancy","https://cadabamsdiagnostics.com/blogs/natural-ways-to-purify-your-blood-tips-for-healthier-cleaner-system","https://cadabamsdiagnostics.com/blogs/yes-you-can-eat-potatoes-rice-without-spiking-your-blood-sugar-levels","https://cadabamsdiagnostics.com/blogs/symptoms-of-electrolyte-imbalance","https://cadabamsdiagnostics.com/blogs/electrolyte-imbalance-recognizing-symptoms-causes-solutions","https://cadabamsdiagnostics.com/blogs/h3n2-symptoms-diagnosis-treatment-and-prevention-tips","https://cadabamsdiagnostics.com/blogs/how-to-reduce-sgpt-level-quickly","https://cadabamsdiagnostics.com/blogs/warning-signs-of-high-sgpt-symptoms-you-shouldot-ignore","https://cadabamsdiagnostics.com/blogs/jaundice-types-symptoms-causes-and-treatment","https://cadabamsdiagnostics.com/blogs/jaundice-diet-chart-what-should-you-add-or-remove","https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnancy-mean","https://cadabamsdiagnostics.com/blogs/what-exactly-does-bpd-in-pregnanacy-mean","https://cadabamsdiagnostics.com/blogs/grade-1-fatty-liver-disease-causes-symptoms-and-treatment","https://cadabamsdiagnostics.com/blogs/10-signs-of-an-unhealthy-gut","https://cadabamsdiagnostics.com/blogs/health-signs-of-an-unhealthy-gut-and-what-you-can-do","https://cadabamsdiagnostics.com/blogs/7-signs-your-liver-is-dying-dont-miss-these-alarming-symptoms","https://cadabamsdiagnostics.com/blogs/liver-parenchymal-disease-causes-symptoms-and-treatment","https://cadabamsdiagnostics.com/blogs/liver-cancer-causes-symptoms-and-treatment","https://cadabamsdiagnostics.com/blogs/best-treatment-for-liver-keep-your-liver-healthy-the-natural-way","https://cadabamsdiagnostics.com/blogs/silent-signs-of-liver-diseases-everyone-must-be-aware-of","https://cadabamsdiagnostics.com/blogs/10-surprising-functions-of-the-liver-you-probabaly-dint-know","https://cadabamsdiagnostics.com/blogs/blood-tests-liver-function-know-the-comprehensive-list","https://cadabamsdiagnostics.com/blogs/when-to-worry-about-creatinine-levels-a-detailed-guide","https://cadabamsdiagnostics.com/blogs/what-happens-if-uric-acid-is-high","https://cadabamsdiagnostics.com/blogs/what-is-the-esr-level-in-cancer-patients","https://cadabamsdiagnostics.com/blogs/a-comprehensive-guide-to-what-level-of-alp-is-dangerous","https://cadabamsdiagnostics.com/blogs/total-blood-in-the-human-body-everything-you-should-know","https://cadabamsdiagnostics.com/blogs/fetal-weight-chart-in-grams-everything-you-need-to-know","https://cadabamsdiagnostics.com/blogs/maternity-obesity-an-obestetric-risk","https://cadabamsdiagnostics.com/blogs/2-month-pregnancy-symptoms-what-to-expect","https://cadabamsdiagnostics.com/blogs/pineapple-in-pregnancy-benefits-risks-and-safe-consumption","https://cadabamsdiagnostics.com/blogs/pregnancy-scan-list-important-scans-during-each-trimester","https://cadabamsdiagnostics.com/blogs/pregnancy-profile-test-list-check-which-tests-are-important","https://cadabamsdiagnostics.com/blogs/blood-tests-for-pregnancy-understanding-key-markers","https://cadabamsdiagnostics.com/blogs/what-is-a-good-amh-level-for-achieving-pregnancy","https://cadabamsdiagnostics.com/blogs/amh-test-full-form-cost-and-more","https://cadabamsdiagnostics.com/blogs/amh-test-what-is-it-what-is-the-amh-tests-normal-range","https://cadabamsdiagnostics.com/blogs/polycystic-ovarian-syndrome-its-symptoms-types-causes-treatments-and-home-remedies","https://cadabamsdiagnostics.com/blogs/why-does-thyroid-occur-more-in-females","https://cadabamsdiagnostics.com/blogs/manage-hyper-thyroid-tips-and-treatment","https://cadabamsdiagnostics.com/blogs/how-to-control-thyroid-during-pregnanacy-naturally-and-safely","https://cadabamsdiagnostics.com/blogs/how-to-increase-testostrone-hormone-know-effective-methods","https://cadabamsdiagnostics.com/blogs/brain-tumour-causes-symptoms-treatment","https://cadabamsdiagnostics.com/blogs/causes-of-brain-tumors-risk-symptoms-diagnosis","https://cadabamsdiagnostics.com/blogs/asthma-types-causes-symptoms-treatment","https://cadabamsdiagnostics.com/blogs/chronic-kidney-disease-symptoms-causes-treatment-prevention","https://cadabamsdiagnostics.com/blogs/common-health-issues-men-should-be-aware-of","https://cadabamsdiagnostics.com/blogs/guarding-your-health-exploring-need-for-immunity-test","https://cadabamsdiagnostics.com/blogs/what-are-the-benefits-of-an-annual-health-check","https://cadabamsdiagnostics.com/blogs/diet-rich-omega-3s-may-lower-breast-cancer-risk-in-women"]];
+const ALL = GROUPS.flat();
+
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+async function copy(text, msg){
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast(msg);
+}
+
+document.getElementById('copyAll').addEventListener('click', () => {
+  copy(ALL.join('\n'), 'Copied ' + ALL.length + ' URLs');
+});
+
+document.querySelectorAll('.js-copy-group').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const g = GROUPS[Number(btn.dataset.group)];
+    copy(g.join('\n'), 'Copied ' + g.length + ' URLs');
+  });
+});
+
+document.querySelectorAll('.url__copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const url = btn.closest('.url').dataset.url;
+    copy(url, 'Copied');
+    btn.textContent = 'ok';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1200);
+  });
+});
+
+const q = document.getElementById('q');
+const hits = document.getElementById('hits');
+const items = [...document.querySelectorAll('.url')];
+
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  items.forEach(li => {
+    const match = !term || li.dataset.url.toLowerCase().includes(term);
+    li.classList.toggle('hide', !match);
+    if (match) shown++;
+  });
+  document.querySelectorAll('.sec').forEach(sec => {
+    const any = [...sec.querySelectorAll('.url')].some(li => !li.classList.contains('hide'));
+    sec.classList.toggle('hide', !any);
+  });
+  hits.textContent = shown + ' of ' + items.length;
+});
+</script>
+</body>
+</html>
